@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlexiPointBD</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f1f1f1;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 10px 20px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #007bff;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 20px;
+        }
+
+        nav button {
+            padding: 10px 16px;
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            background-color: #e2e2e2;
+            cursor: pointer;
+        }
+
+        nav button.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        section {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button.submit {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>FlexiPointBD</h1>
+        <p>One-stop online service for FlexiLoad, Bill Payment & More</p>
+        <strong style="color: darkgreen;">Md Abir Hossine Tutul</strong>
+    </header>
+
+    <nav>
+        <button onclick="showTab('flexiload')" class="active">📱 FlexiLoad</button>
+        <button onclick="showTab('bill')">💡 Bill Payment</button>
+        <button onclick="showTab('payment')">💳 Payment</button>
+        <button onclick="showTab('admin')">🔐 Admin</button>
+    </nav>
+
+    <!-- FlexiLoad Section -->
+    <section id="flexiload" class="active">
+        <h3>📱 FlexiLoad Request</h3>
+        <input type="text" placeholder="01XXXXXXXXX" />
+        <input type="number" placeholder="Amount (৳)" />
+        <button class="submit">Submit Request</button>
+    </section>
+
+    <!-- Bill Payment Section -->
+    <section id="bill">
+        <h3>💡 Bill Payment</h3>
+        <input type="text" placeholder="Enter Bill Number" />
+        <input type="number" placeholder="Amount (৳)" />
+        <button class="submit">Pay Bill</button>
+    </section>
+
+    <!-- Payment Section -->
+    <section id="payment">
+        <h3>💳 Payment Options</h3>
+        <select id="method">
+            <option value="">-- Select Payment Method --</option>
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+            <option value="Rocket">Rocket</option>
+            <option value="Upay">Upay</option>
+            <option value="DBBL">Dutch-Bangla Bank</option>
+        </select>
+        <input type="text" placeholder="Your Number or Account" />
+        <input type="text" placeholder="Transaction ID" />
+        <button class="submit">Submit Payment</button>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin">
+        <h3>🔐 Admin Login</h3>
+        <input type="text" placeholder="Username" />
+        <input type="password" placeholder="Password" />
+        <button class="submit">Login</button>
+    </section>
+
+    <footer>
+        💬 Need help? WhatsApp us at: <strong>01687499523</strong><br />
+        &copy; 2025 FlexiPointBD
+    </footer>
+
+    <script>
+        function showTab(id) {
+            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+            document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            event.target.classList.add("active");
+        }
+    </script>
+</body>
+
+</html>
